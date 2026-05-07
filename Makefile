@@ -236,7 +236,8 @@ COMMON_DEPS += common/documentserver/nginx/ds.conf
 COMMON_DEPS += common/documentserver-example/nginx/includes/ds-example.conf
 COMMON_DEPS += $(DS_MIME_TYPES)
 
-ifeq ($(PRODUCT_NAME_LOW),$(filter $(PRODUCT_NAME_LOW),documentserver-de documentserver-ee))
+# Keep Admin Panel enabled for all editions.
+ifeq (1,1)
 LINUX_DEPS += common/documentserver/systemd/ds-adminpanel.service
 COMMON_DEPS += common/documentserver/nginx/includes/ds-adminpanel.conf
 endif
@@ -366,7 +367,8 @@ documentserver:
 	mkdir -p $(DOCUMENTSERVER_FILES)
 	cp -rf -t $(DOCUMENTSERVER) ../build_tools/out/$(TARGET)/$(COMPANY_NAME_LOW)/$(PRODUCT_SHORT_NAME_LOW)/*
 
-ifneq ($(PRODUCT_NAME_LOW),$(filter $(PRODUCT_NAME_LOW),documentserver-de documentserver-ee))
+# Keep Admin Panel enabled for all editions.
+ifneq (1,0)
 	rm -rf $(DOCUMENTSERVER)/server/AdminPanel
 endif
 
@@ -461,7 +463,8 @@ documentserver-example:
 	/usr/bin/find $(DOCUMENTSERVER_EXAMPLE)/welcome -depth -type f -exec sed -i "s_{{year}}_$(shell date +"%Y")_g" {} \;
 	sed -i "s|{{EXAMPLE_DISABLED_COMMANDS}}|$(EXAMPLE_DISABLED_COMMANDS)|g" $(DOCUMENTSERVER_EXAMPLE)/welcome/example-disabled.html
 
-ifeq ($(PRODUCT_NAME_LOW),$(filter $(PRODUCT_NAME_LOW),documentserver-de documentserver-ee))
+# Keep Admin Panel enabled for all editions.
+ifeq (1,1)
 	sed -i "s|{{ADMIN_DISABLED_COMMANDS}}|$(ADMIN_DISABLED_COMMANDS)|g" $(DOCUMENTSERVER_EXAMPLE)/welcome/admin-disabled.html
 else
 	rm -f $(DOCUMENTSERVER_EXAMPLE)/welcome/admin-disabled.html
@@ -507,7 +510,8 @@ else
 M4_PARAMS += -D M4_DS_PLUGIN_INSTALLATION=false
 endif
 
-ifeq ($(PRODUCT_NAME_LOW),$(filter $(PRODUCT_NAME_LOW),documentserver-de documentserver-ee))
+# Keep Admin Panel enabled for all editions.
+ifeq (1,1)
 M4_PARAMS += -D M4_DS_ADMINPANEL_ENABLE=1
 endif
 
