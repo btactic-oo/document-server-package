@@ -21,8 +21,9 @@
 #if SameText(EDITION, 'developer') | SameText(EDITION, 'enterprise')
 #define sProductName        sProductName + ' ' + UpperCase(Copy(EDITION,1,1)) + 'E'
 #define sAppName            sAppName + ' ' + UpperCase(Copy(EDITION,1,1)) + 'E'
-#define DS_ADMIN
 #endif
+
+#define DS_ADMIN
 
 #define sDbDefValue         'onlyoffice'
 #define DS_EXAMPLE
